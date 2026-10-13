@@ -21,7 +21,7 @@ Title Keeper provides automatic titles, badge titles, custom titles, colour sele
 
 ## Getting started
 
-1. Download the latest Title Keeper release from the [[Releases page](https://github.com/honor9i4g/title-Keeper/releases)](https://github.com/honor9i4g/title-Keeper/releases).
+1. Download the latest Title Keeper release from the [Releases page](https://github.com/honor9i4g/title-Keeper/releases)(https://github.com/honor9i4g/title-Keeper/releases).
 2. Put the plugin JAR in your server’s `plugins` folder.
 3. Start or restart the Paper server.
 4. If you want badge icons to appear, set up the included resource pack — see [[Resource Pack Setup]].
