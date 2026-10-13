@@ -57,12 +57,12 @@ See [[Resource Pack Setup]] for the full guide.
 
 ## Choose a topic
 
-- [[Installation]] — Install or update Title Keeper safely.
-- [[Titles]] — Understand automatic, custom, and coloured titles.
-- [[Badges]] — Learn how badge titles work.
-- [[Resource Pack Setup]] — Build, host, and configure the badge resource pack.
-- [[Configuration]] — Documented configuration options and examples.
-- [[Troubleshooting]] — Fix common plugin and badge-display problems.
+- Installation — Install or update Title Keeper safely.
+- Titles — Understand automatic, custom, and coloured titles.
+- Badges — Learn how badge titles work.
+- Resource Pack Setup — Build, host, and configure the badge resource pack.
+- Configuration — Documented configuration options and examples.
+- [Troubleshooting](https://github.com/honor9i4g/title-Keeper-resource-pack/issues/new/choose) — Fix common plugin and badge-display problems.
 - [[FAQ]] — Quick answers for players and server owners.
 - [[Changelog]] — Notable changes by release.
 
