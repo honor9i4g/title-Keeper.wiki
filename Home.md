@@ -6,7 +6,7 @@ Welcome to the official documentation for **Title Keeper**, a Minecraft Paper se
 
 Title Keeper provides automatic titles, badge titles, custom titles, colour selection, and hexadecimal colour support. Badge icons are delivered through a server resource pack.
 
-> **Current release:** [[TitleKeeper 1.7.0](https://github.com/honor9i4g/title-Keeper/releases/latest)](https://github.com/honor9i4g/title-Keeper/releases/latest)
+> **Current release:** [TitleKeeper 1.7.0](https://github.com/honor9i4g/title-Keeper/releases/latest)](https://github.com/honor9i4g/title-Keeper/releases/latest)
 
 ## What can Title Keeper do?
 
