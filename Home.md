@@ -1,5 +1,6 @@
 
-</html> # 🎖️ Title Keeper Wiki
+
+# 🎖️ Title Keeper Wiki
 
 Welcome to the official documentation for **Title Keeper**, a Minecraft Paper server plugin for giving players more control over their in-game identity.
 
@@ -74,4 +75,4 @@ For bug reports and feature ideas, please use the [[GitHub Issues page](https://
 
 ---
 
-Thank you for using **Title Keeper**! 🎉
+Thank you for using **Title Keeper**! 🎉👍
