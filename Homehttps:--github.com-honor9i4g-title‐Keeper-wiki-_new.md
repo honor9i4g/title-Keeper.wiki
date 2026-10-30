@@ -34,15 +34,13 @@ The GUI lets admins browse configured titles, create titles, grant titles to onl
 
 ## Badge resource pack setup
 
-Badge icons require both a server-side resource-pack ZIP and a publicly accessible HTTP(S) URL.
-
-1. Build the pack from the project with `gradlew resourcePackZip`.
+1. Build the pack with `gradlew resourcePackZip`.
 2. Copy `build/libs/TitleKeeper-Badges-1.4.zip` into `plugins/TitleKeeper/`.
-3. Host the ZIP at a public HTTP(S) URL.
-4. Set `resource-pack.url` in `plugins/TitleKeeper/config.yml` to that URL.
-5. Restart the server and accept/load the resource pack in the client.
+3. Start the server once. TitleKeeper creates `plugins/TitleKeeper/resource-pack-port.txt` with the default port `8080`.
+4. To choose another port, replace `8080` in that file with an available port number, then restart the server.
+5. Make sure players can reach the server on that port. If the plugin cannot automatically detect the address players use, set `resource-pack.host` in `plugins/TitleKeeper/config.yml` to the public hostname or IP.
 
-Title text can still display if the pack is unavailable or not loaded, but the badge icon is omitted and the player is notified.
+No separate pack-hosting service or `resource-pack.url` setting is needed. The local ZIP is still delivered to each player's Minecraft client; badges appear after the pack loads successfully. If the pack is missing or not loaded, the title can still display without its badge icon.
 
 ## Configuration
 
@@ -54,7 +52,7 @@ To reload the configuration, use `/titlekeeper reload` or select **Settings** in
 
 - **The GUI will not open:** Check that the player has `titlekeeper.admin` and use `/titlekeeper menu`.
 - **A title or badge does not appear:** Confirm the title is configured correctly and that the player has its permission node.
-- **Badge icons are missing:** Verify the ZIP is in the plugin folder, `resource-pack.url` is a valid public URL, and the player successfully loaded the pack.
+- **Badge icons are missing:** Verify the ZIP is in the plugin folder, the configured pack port is reachable by players, and the player successfully loaded the pack.
 
 For help, visit [GitHub Issues](https://github.com/honor9i4g/title-Keeper/issues).
 
