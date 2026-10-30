@@ -1,78 +1,66 @@
+# TitleKeeper Wiki
 
+Welcome to the documentation for **TitleKeeper**, a Paper server plugin for managing player titles and badge icons.
 
-# 🎖️ Title Keeper Wiki
+> **Current release:** [TitleKeeper 1.8.0](https://github.com/honor9i4g/title-Keeper/releases/latest)
 
-Welcome to the official documentation for **Title Keeper**, a Minecraft Paper server plugin for giving players more control over their in-game identity.
+## Features
 
-Title Keeper provides automatic titles, badge titles, custom titles, colour selection, and hexadecimal colour support. Badge icons are delivered through a server resource pack.
-
-> **Current release:** [TitleKeeper 1.7.0](https://github.com/honor9i4g/title-Keeper/releases/latest)](https://github.com/honor9i4g/title-Keeper/releases/latest)
-
-## What can Title Keeper do?
-
-| Feature | What it does |
+| Feature | Description |
 | --- | --- |
-| 🎖️ Automatic titles | Provides built-in automatic title functionality. |
-| 🏅 Badge titles | Lets players display badge-based titles. |
-| ✏️ Custom titles | Supports personalised custom titles. |
-| 🎨 Colour selection | Includes built-in title colour selection. |
-| 🌈 Hex colours | Supports hexadecimal colours for more precise title styling. |
-| 📦 Badge resource pack | Supplies the visual badge assets used by badge titles. |
+| Automatic titles | Displays a player's configured title based on their title permissions. |
+| Custom titles | Configure title names, permission nodes, colours, badges, descriptions, durations, and optional block triggers. |
+| Badge titles | Adds badge icons when the badge resource pack is available and loaded by the player. |
+| Admin GUI | Browse, create, and grant configured titles with `/titlekeeper menu`. |
+| GUI settings | Reload the title configuration from the in-game settings menu. |
 
-## Getting started
+## Installation
 
-1. Download the latest Title Keeper release from the [Releases page](https://github.com/honor9i4g/title-Keeper/releases)(https://github.com/honor9i4g/title-Keeper/releases).
-2. Put the plugin JAR in your server’s `plugins` folder.
-3. Start or restart the Paper server.
-4. If you want badge icons to appear, set up the included resource pack — see [[Resource Pack Setup]].
-5. Test titles and badges with a player account.
+1. Download the plugin JAR from the [latest GitHub release](https://github.com/honor9i4g/title-Keeper/releases/latest).
+2. Place the JAR in your server's `plugins` folder.
+3. Start or restart your Paper server.
+4. Configure titles in `plugins/TitleKeeper/custom-titles.yml`.
+5. To use badge icons, follow [Badge resource pack setup](#badge-resource-pack-setup).
 
-For the complete setup guide, see [[Installation]].
+## Using the admin GUI
 
-## Important: badges need the resource pack
+Players with the `titlekeeper.admin` permission can open the GUI with:
 
-Badge titles need the Title Keeper resource pack to display their icons correctly.
+```text
+/titlekeeper menu
+```
 
-The plugin only adds badges when:
+The GUI lets admins browse configured titles, create titles, grant titles to online players, and reload the title configuration. Title creation supports a title name, permission node, duration, badge, hex colour, hover description, and optional block trigger.
 
-- The badge resource-pack ZIP is available to the server.
-- `resource-pack.url` is set in `plugins/TitleKeeper/config.yml`.
-- The player has successfully loaded the server resource pack.
+## Badge resource pack setup
 
-If the pack is missing or a player has not loaded it, the player’s title can still appear, but the badge icon is omitted and the player is notified.
+Badge icons require both a server-side resource-pack ZIP and a publicly accessible HTTP(S) URL.
 
-See [[Resource Pack Setup]] for the full guide.
+1. Build the pack from the project with `gradlew resourcePackZip`.
+2. Copy `build/libs/TitleKeeper-Badges-1.4.zip` into `plugins/TitleKeeper/`.
+3. Host the ZIP at a public HTTP(S) URL.
+4. Set `resource-pack.url` in `plugins/TitleKeeper/config.yml` to that URL.
+5. Restart the server and accept/load the resource pack in the client.
 
-## Choose a topic
+Title text can still display if the pack is unavailable or not loaded, but the badge icon is omitted and the player is notified.
 
-- Installation — Install or update Title Keeper safely.
-- Titles — Understand automatic, custom, and coloured titles.
-- Badges — Learn how badge titles work.
-- Resource Pack Setup — Build, host, and configure the badge resource pack.
-- Configuration — Documented configuration options and examples.
-- [Troubleshooting](https://github.com/honor9i4g/title-Keeper-resource-pack/issues/new/choose) — Fix common plugin and badge-display problems.
-- [[FAQ]] — Quick answers for players and server owners.
-- [[Changelog]] — Notable changes by release.
+## Configuration
 
-## For players
+Custom titles are defined under `titles:` in `plugins/TitleKeeper/custom-titles.yml`. Each title can include a permission node, displayed title, badge character, hex colour, duration, description, and optional block-trigger settings. See the [example configuration](https://github.com/honor9i4g/title-Keeper/blob/main/src/main/resources/custom-titles.yml).
 
-Title Keeper is designed to make a player’s in-game identity more personal. Depending on what the server enables, players may use automatic titles, custom titles, badges, and colour choices.
+To reload the configuration, use `/titlekeeper reload` or select **Settings** in the admin GUI.
 
-If a badge is not visible, make sure the server resource pack has been accepted and finished loading. See [[Troubleshooting]].
+## Troubleshooting
 
-## For server owners
+- **The GUI will not open:** Check that the player has `titlekeeper.admin` and use `/titlekeeper menu`.
+- **A title or badge does not appear:** Confirm the title is configured correctly and that the player has its permission node.
+- **Badge icons are missing:** Verify the ZIP is in the plugin folder, `resource-pack.url` is a valid public URL, and the player successfully loaded the pack.
 
-Keep Title Keeper updated by using the latest release and checking its release notes before upgrading. The project’s badge collection expanded to 100 badges in version 1.5.0, and version 1.7.0 added server-side resource-pack checks and per-player load tracking.
-
-For bug reports and feature ideas, please use the [[GitHub Issues page](https://github.com/honor9i4g/title-Keeper/issues)](https://github.com/honor9i4g/title-Keeper/issues).
+For help, visit [GitHub Issues](https://github.com/honor9i4g/title-Keeper/issues).
 
 ## Project links
 
-- [[Source code](https://github.com/honor9i4g/title-Keeper)](https://github.com/honor9i4g/title-Keeper)
-- [[Downloads and releases](https://github.com/honor9i4g/title-Keeper/releases)](https://github.com/honor9i4g/title-Keeper/releases)
-- [[Report an issue](https://github.com/honor9i4g/title-Keeper/issues)](https://github.com/honor9i4g/title-Keeper/issues)
-- [[License: GPL-3.0](https://github.com/honor9i4g/title-Keeper/blob/main/LICENSE)](https://github.com/honor9i4g/title-Keeper/blob/main/LICENSE)
-
----
-
-Thank you for using **Title Keeper**! 🎉👍
+- [Source code](https://github.com/honor9i4g/title-Keeper)
+- [Releases](https://github.com/honor9i4g/title-Keeper/releases)
+- [Report an issue](https://github.com/honor9i4g/title-Keeper/issues)
+- [License](https://github.com/honor9i4g/title-Keeper/blob/main/LICENSE)
